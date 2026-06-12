@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hasil Prediksi</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background: linear-gradient(135deg,#020617,#0f172a,#1e293b);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.card-result{
+    width:750px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+}
+
+img{
+    width:320px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(59,130,246,0.5);
+}
+
+.emoji{
+    font-size:70px;
+}
+
+.result{
+    font-size:2rem;
+    font-weight:bold;
+    color:#38bdf8;
+    margin-top:15px;
+}
+
+.confidence{
+    font-size:1.2rem;
+    color:#22c55e;
+    margin-top:10px;
+}
+
+.btn-back{
+    display:inline-block;
+    margin-top:25px;
+    background:#3b82f6;
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:12px;
+}
+
+.btn-back:hover{
+    background:#2563eb;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="card-result">
+
+<h1>🤖 Hasil Analisis AI</h1>
+
+<br>
+
+<img src="{{ url_for('static', filename='uploads/' + gambar) }}">
+
+<div class="emoji">
+{{ emoji }}
+</div>
+
+<div class="result">
+{{ hasil }}
+</div>
+
+<div class="confidence">
+Confidence : {{ confidence }}%
+</div>
+
+<p class="mt-3 text-secondary">
+Model CNN berhasil mengidentifikasi objek pada gambar menggunakan teknologi Deep Learning.
+</p>
+
+<a href="/" class="btn-back">
+🔄 Prediksi Lagi
+</a>
+
+</div>
+
+</body>
+</html>
